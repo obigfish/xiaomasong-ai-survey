@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小马宋 | AI需求调研问卷</title>
+    <!-- Use Inter font for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card glass-card">
+            <h2 class="gradient-text">私密访问</h2>
+            <p class="login-desc">请输入访问密码以进入AI需求调研问卷</p>
+            <div class="login-input-group">
+                <input type="password" id="password-input" placeholder="请输入密码..." class="custom-input">
+                <button id="login-btn" class="primary-btn">确认</button>
+            </div>
+            <p id="login-error" class="login-error hidden">密码错误，请重试</p>
+        </div>
+    </div>
+
+    <div class="container" id="main-content" style="display: none;">
+        <header class="form-header glass-card">
+            <h1 class="gradient-text">AI需求调研问卷</h1>
+            <p class="subtitle">本问卷用于了解各部门在实际工作中的痛点及对AI的需求，以便设计更有针对性的培训内容。</p>
+            <div class="time-badge">⏱ 预计填写时间：3–5分钟</div>
+        </header>
+
+        <form id="survey-form">
+            <!-- 一、基本信息 -->
+            <section class="section-card glass-card">
+                <h2 class="section-title">一、基本信息</h2>
+                
+                <div class="question" id="q1">
+                    <h3>Q1. 你所在的部门是？ <span class="tag single-tag">单选</span><span class="required">*</span></h3>
+                    <div class="options form-group-radio">
+                        <label class="custom-option">
+                            <input type="radio" name="department" value="咨询（调研 / 策略 / 方案）" required>
+                            <span class="option-content">
+                                <span class="radio-circle"></span>
+                                <span class="option-text">咨询（调研 / 策略 / 方案）</span>
+                            </span>
+                        </label>
+                        <label class="custom-option">
+                            <input type="radio" name="department" value="设计（品牌 / 视觉 / 创意）">
+                            <span class="option-content">
+                                <span class="radio-circle"></span>
+                                <span class="option-text">设计（品牌 / 视觉 / 创意）</span>
+                            </span>
+                        </label>
+                        <label class="custom-option">
+                            <input type="radio" name="department" value="新媒体（短视频 / 公号 / 传播）">
+                            <span class="option-content">
+                                <span class="radio-circle"></span>
+                                <span class="option-text">新媒体（短视频 / 公号 / 传播）</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q2. 你的工作经验年限 <span class="tag single-tag">单选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option"><input type="radio" name="experience" value="0-1年" required><span class="option-content"><span class="radio-circle"></span><span class="option-text">0–1年</span></span></label>
+                        <label class="custom-option"><input type="radio" name="experience" value="1-3年"><span class="option-content"><span class="radio-circle"></span><span class="option-text">1–3年</span></span></label>
+                        <label class="custom-option"><input type="radio" name="experience" value="3-5年"><span class="option-content"><span class="radio-circle"></span><span class="option-text">3–5年</span></span></label>
+                        <label class="custom-option"><input type="radio" name="experience" value="5年以上"><span class="option-content"><span class="radio-circle"></span><span class="option-text">5年以上</span></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 二、工作流程与时间分布 -->
+            <section class="section-card glass-card">
+                <h2 class="section-title">二、工作流程与时间分布</h2>
+                
+                <div class="question">
+                    <h3>Q3. 你日常工作中常参与的环节是？ <span class="tag multi-tag">多选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="信息收集（行业 / 用户 / 竞品）"><span class="option-content"><span class="check-box"></span><span class="option-text">信息收集（行业 / 用户 / 竞品）</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="分析整理（结构化 / 总结）"><span class="option-content"><span class="check-box"></span><span class="option-text">分析整理（结构化 / 总结）</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="策略 / 方案设计"><span class="option-content"><span class="check-box"></span><span class="option-text">策略 / 方案设计</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="内容创作（文案 / 脚本）"><span class="option-content"><span class="check-box"></span><span class="option-text">内容创作（文案 / 脚本）</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="视觉 / 创意设计"><span class="option-content"><span class="check-box"></span><span class="option-text">视觉 / 创意设计</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="PPT / 方案输出"><span class="option-content"><span class="check-box"></span><span class="option-text">PPT / 方案输出</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q3" value="修改 / 沟通 / 反馈"><span class="option-content"><span class="check-box"></span><span class="option-text">修改 / 沟通 / 反馈</span></span></label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q4. 哪个环节最耗时间？ <span class="tag single-tag">单选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option"><input type="radio" name="q4" value="信息收集" required><span class="option-content"><span class="radio-circle"></span><span class="option-text">信息收集</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q4" value="分析整理"><span class="option-content"><span class="radio-circle"></span><span class="option-text">分析整理</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q4" value="策略 / 方案设计"><span class="option-content"><span class="radio-circle"></span><span class="option-text">策略 / 方案设计</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q4" value="内容创作"><span class="option-content"><span class="radio-circle"></span><span class="option-text">内容创作</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q4" value="视觉设计"><span class="option-content"><span class="radio-circle"></span><span class="option-text">视觉设计</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q4" value="PPT输出"><span class="option-content"><span class="radio-circle"></span><span class="option-text">PPT输出</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q4" value="修改 / 沟通"><span class="option-content"><span class="radio-circle"></span><span class="option-text">修改 / 沟通</span></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 三、AI使用现状 -->
+            <section class="section-card glass-card">
+                <h2 class="section-title">三、AI使用现状</h2>
+                
+                <div class="question">
+                    <h3>Q5. 你目前使用AI的情况是？ <span class="tag single-tag">单选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option"><input type="radio" name="q5" value="经常使用（每周多次）" required><span class="option-content"><span class="radio-circle"></span><span class="option-text">经常使用（每周多次）</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q5" value="偶尔使用"><span class="option-content"><span class="radio-circle"></span><span class="option-text">偶尔使用</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q5" value="用过但未持续使用"><span class="option-content"><span class="radio-circle"></span><span class="option-text">用过但未持续使用</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q5" value="基本没用过"><span class="option-content"><span class="radio-circle"></span><span class="option-text">基本没用过</span></span></label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q6. 你用AI做过哪些事情？ <span class="tag multi-tag">多选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="写文案 / 改文案"><span class="option-content"><span class="check-box"></span><span class="option-text">写文案 / 改文案</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="查资料 / 总结信息"><span class="option-content"><span class="check-box"></span><span class="option-text">查资料 / 总结信息</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="生成创意点子"><span class="option-content"><span class="check-box"></span><span class="option-text">生成创意点子</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="辅助分析"><span class="option-content"><span class="check-box"></span><span class="option-text">辅助分析</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="生成图片 / 设计草稿"><span class="option-content"><span class="check-box"></span><span class="option-text">生成图片 / 设计草稿</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="写脚本 / 短视频内容"><span class="option-content"><span class="check-box"></span><span class="option-text">写脚本 / 短视频内容</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="当百度用"><span class="option-content"><span class="check-box"></span><span class="option-text">当百度用</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q6" value="没有固定用途"><span class="option-content"><span class="check-box"></span><span class="option-text">没有固定用途</span></span></label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q7. 使用AI时遇到的主要问题是？ <span class="tag multi-tag">多选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option checkbox"><input type="checkbox" name="q7" value="不知道怎么用在工作中"><span class="option-content"><span class="check-box"></span><span class="option-text">不知道怎么用在工作中</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q7" value="输出内容不够专业"><span class="option-content"><span class="check-box"></span><span class="option-text">输出内容不够专业</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q7" value="内容太空泛"><span class="option-content"><span class="check-box"></span><span class="option-text">内容太空泛</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q7" value="不稳定（结果差异大）"><span class="option-content"><span class="check-box"></span><span class="option-text">不稳定（结果差异大）</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q7" value="不知道如何优化结果"><span class="option-content"><span class="check-box"></span><span class="option-text">不知道如何优化结果</span></span></label>
+                        <label class="custom-option checkbox"><input type="checkbox" name="q7" value="无法融入工作流程"><span class="option-content"><span class="check-box"></span><span class="option-text">无法融入工作流程</span></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 四、分部门问题 (Dynamic Display) -->
+            <section class="section-card glass-card dynamic-section" id="section-4" style="display: none;">
+                <h2 class="section-title">四、分部门问题</h2>
+                <div class="hint-text">以下问题根据您所在部门定制</div>
+                
+                <!-- 咨询部门 -->
+                <div id="dept-consulting" class="dept-questions" style="display: none;">
+                    <div class="question">
+                        <h3>Q8. 工作中最难的环节是？ <span class="tag limit-tag">最多选2项</span><span class="required">*</span></h3>
+                        <div class="options">
+                            <label class="custom-option checkbox"><input type="checkbox" name="q8" value="行业分析"><span class="option-content"><span class="check-box"></span><span class="option-text">行业分析</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q8" value="竞品分析"><span class="option-content"><span class="check-box"></span><span class="option-text">竞品分析</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q8" value="用户洞察"><span class="option-content"><span class="check-box"></span><span class="option-text">用户洞察</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q8" value="品牌 / 产品定位"><span class="option-content"><span class="check-box"></span><span class="option-text">品牌 / 产品定位</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q8" value="写方案"><span class="option-content"><span class="check-box"></span><span class="option-text">写方案</span></span></label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <h3>Q9. 希望AI帮助你哪些方面？ <span class="tag limit-tag">最多选2项</span><span class="required">*</span></h3>
+                        <div class="options">
+                            <label class="custom-option checkbox"><input type="checkbox" name="q9" value="自动生成行业 / 竞品分析"><span class="option-content"><span class="check-box"></span><span class="option-text">自动生成行业 / 竞品分析</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q9" value="提供策略思路"><span class="option-content"><span class="check-box"></span><span class="option-text">提供策略思路</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q9" value="帮助结构化方案"><span class="option-content"><span class="check-box"></span><span class="option-text">帮助结构化方案</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q9" value="提供案例参考"><span class="option-content"><span class="check-box"></span><span class="option-text">提供案例参考</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q9" value="提升写作效率"><span class="option-content"><span class="check-box"></span><span class="option-text">提升写作效率</span></span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计部门 -->
+                <div id="dept-design" class="dept-questions" style="display: none;">
+                    <div class="question">
+                        <h3>Q10. 工作中最大的瓶颈是？ <span class="tag limit-tag">最多选2项</span><span class="required">*</span></h3>
+                        <div class="options">
+                            <label class="custom-option checkbox"><input type="checkbox" name="q10" value="创意不足"><span class="option-content"><span class="check-box"></span><span class="option-text">创意不足</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q10" value="需求理解困难"><span class="option-content"><span class="check-box"></span><span class="option-text">需求理解困难</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q10" value="修改效率低"><span class="option-content"><span class="check-box"></span><span class="option-text">修改效率低</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q10" value="设计方向不明确"><span class="option-content"><span class="check-box"></span><span class="option-text">设计方向不明确</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q10" value="素材收集耗时"><span class="option-content"><span class="check-box"></span><span class="option-text">素材收集耗时</span></span></label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <h3>Q11. 希望AI帮助你哪些方面？ <span class="tag limit-tag">最多选2项</span><span class="required">*</span></h3>
+                        <div class="options">
+                            <label class="custom-option checkbox"><input type="checkbox" name="q11" value="提供创意方向"><span class="option-content"><span class="check-box"></span><span class="option-text">提供创意方向</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q11" value="生成设计草稿"><span class="option-content"><span class="check-box"></span><span class="option-text">生成设计草稿</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q11" value="理解客户需求"><span class="option-content"><span class="check-box"></span><span class="option-text">理解客户需求</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q11" value="生成多版本方案"><span class="option-content"><span class="check-box"></span><span class="option-text">生成多版本方案</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q11" value="提高修改效率"><span class="option-content"><span class="check-box"></span><span class="option-text">提高修改效率</span></span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 新媒体部门 -->
+                <div id="dept-new_media" class="dept-questions" style="display: none;">
+                    <div class="question">
+                        <h3>Q12. 最耗时间的工作是？ <span class="tag limit-tag">最多选2项</span><span class="required">*</span></h3>
+                        <div class="options">
+                            <label class="custom-option checkbox"><input type="checkbox" name="q12" value="选题策划"><span class="option-content"><span class="check-box"></span><span class="option-text">选题策划</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q12" value="内容创作"><span class="option-content"><span class="check-box"></span><span class="option-text">内容创作</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q12" value="视频创意"><span class="option-content"><span class="check-box"></span><span class="option-text">视频创意</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q12" value="素材整理"><span class="option-content"><span class="check-box"></span><span class="option-text">素材整理</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q12" value="数据复盘"><span class="option-content"><span class="check-box"></span><span class="option-text">数据复盘</span></span></label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <h3>Q13. 希望AI提升哪些方面？ <span class="tag limit-tag">最多选2项</span><span class="required">*</span></h3>
+                        <div class="options">
+                            <label class="custom-option checkbox"><input type="checkbox" name="q13" value="选题生成"><span class="option-content"><span class="check-box"></span><span class="option-text">选题生成</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q13" value="文案 / 脚本生成"><span class="option-content"><span class="check-box"></span><span class="option-text">文案 / 脚本生成</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q13" value="爆款内容分析"><span class="option-content"><span class="check-box"></span><span class="option-text">爆款内容分析</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q13" value="视频创意辅助"><span class="option-content"><span class="check-box"></span><span class="option-text">视频创意辅助</span></span></label>
+                            <label class="custom-option checkbox"><input type="checkbox" name="q13" value="内容优化"><span class="option-content"><span class="check-box"></span><span class="option-text">内容优化</span></span></label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 五、AI能力需求 -->
+            <section class="section-card glass-card">
+                <h2 class="section-title">五、AI能力需求</h2>
+                
+                <div class="question">
+                    <h3>Q14. 希望AI提升哪项能力？ <span class="tag single-tag">单选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option"><input type="radio" name="q14" value="分析能力" required><span class="option-content"><span class="radio-circle"></span><span class="option-text">分析能力</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q14" value="创意能力"><span class="option-content"><span class="radio-circle"></span><span class="option-text">创意能力</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q14" value="表达能力"><span class="option-content"><span class="radio-circle"></span><span class="option-text">表达能力</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q14" value="工作效率"><span class="option-content"><span class="radio-circle"></span><span class="option-text">工作效率</span></span></label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>Q15. 是否接受AI参与核心判断？ <span class="tag single-tag">单选</span><span class="required">*</span></h3>
+                    <div class="options">
+                        <label class="custom-option"><input type="radio" name="q15" value="可以直接参考AI建议" required><span class="option-content"><span class="radio-circle"></span><span class="option-text">可以直接参考AI建议</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q15" value="仅辅助参考"><span class="option-content"><span class="radio-circle"></span><span class="option-text">仅辅助参考</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q15" value="不太信任"><span class="option-content"><span class="radio-circle"></span><span class="option-text">不太信任</span></span></label>
+                        <label class="custom-option"><input type="radio" name="q15" value="不确定"><span class="option-content"><span class="radio-circle"></span><span class="option-text">不确定</span></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 六、开放问题 -->
+            <section class="section-card glass-card">
+                <h2 class="section-title">六、开放问题</h2>
+                
+                <div class="question">
+                    <h3>Q16. 描述一个最近的工作任务，希望AI帮你解决哪一步？</h3>
+                    <textarea name="q16" placeholder="请详细描述..." rows="4" class="custom-textarea"></textarea>
+                </div>
+
+                <div class="question">
+                    <h3>Q17. 对AI在公司使用，有什么担心或顾虑？</h3>
+                    <textarea name="q17" placeholder="您的想法对我们很重要..." rows="4" class="custom-textarea"></textarea>
+                </div>
+            </section>
+
+            <div class="submit-action">
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <span>提交问卷</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content glass-card">
+            <div class="success-icon">✓</div>
+            <h2>提交成功！</h2>
+            <p>感谢您的参与！调查结果已经记录在后台系统。</p>
+            <button class="primary-btn" onclick="location.reload()">重新填写</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
