@@ -31,48 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // --- 1. Department selection logic (Part 4 dynamic display) ---
-    const departmentRadios = document.querySelectorAll('input[name="department"]');
-    const dynamicSection = document.getElementById('section-4');
-    
-    const deptConsulting = document.getElementById('dept-consulting');
-    const deptDesign = document.getElementById('dept-design');
-    const deptNewMedia = document.getElementById('dept-new_media');
-
-    const getInputs = (container) => container.querySelectorAll('input[type="checkbox"]');
-    
-    function resetAndHideAll() {
-        [deptConsulting, deptDesign, deptNewMedia].forEach(dept => {
-            dept.style.display = 'none';
-            const inputs = getInputs(dept);
-            inputs.forEach(input => {
-                input.checked = false;
-                input.disabled = false;
-            });
-        });
-    }
-
-    departmentRadios.forEach(radio => {
-        radio.addEventListener('change', (e) => {
-            const selectedValue = e.target.value;
-            
-            dynamicSection.style.display = 'flex';
-            resetAndHideAll();
-            
-            if (selectedValue.includes('咨询')) {
-                deptConsulting.style.display = 'flex';
-            } else if (selectedValue.includes('设计')) {
-                deptDesign.style.display = 'flex';
-            } else if (selectedValue.includes('新媒体')) {
-                deptNewMedia.style.display = 'flex';
-            }
-            
-            applyMaxSelections();
-        });
-    });
-
     // --- 2. Max 2 selection logic ---
-    const limitedQuestions = ['q8', 'q9', 'q10', 'q11', 'q12', 'q13'];
+    const limitedQuestions = ['q5', 'q6', 'q7'];
     
     function applyMaxSelections() {
         limitedQuestions.forEach(qName => {
@@ -104,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
+    // Initialize max selection limits for all sections at the start
     applyMaxSelections();
 
     // --- 3. Validation ---
@@ -141,21 +102,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.error-message').forEach(el => el.remove());
 
+        // Validate Q3 (Global multi-select)
         if(!validateCheckboxGroup('q3')) isValid = false;
-        if(!validateCheckboxGroup('q6')) isValid = false;
-        if(!validateCheckboxGroup('q7')) isValid = false;
 
-        const activeDept = document.querySelector('input[name="department"]:checked')?.value || '';
-        if (activeDept.includes('咨询')) {
-            if(!validateCheckboxGroup('q8')) isValid = false;
-            if(!validateCheckboxGroup('q9')) isValid = false;
-        } else if (activeDept.includes('设计')) {
-            if(!validateCheckboxGroup('q10')) isValid = false;
-            if(!validateCheckboxGroup('q11')) isValid = false;
-        } else if (activeDept.includes('新媒体')) {
-            if(!validateCheckboxGroup('q12')) isValid = false;
-            if(!validateCheckboxGroup('q13')) isValid = false;
-        }
+        // Note: Q5, Q6, Q7 are now optional since department selection was removed.
+        // Users can pick whichever section is relevant to them.
 
         if(!isValid) {
             const firstError = document.querySelector('.error-message');
@@ -169,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const formData = new FormData(form);
         const submitData = Object.fromEntries(formData.entries());
         // For multi-selects, get all checked values
-        const multiSelectNames = ['q3', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13'];
+        const multiSelectNames = ['q3', 'q5', 'q6', 'q7'];
         multiSelectNames.forEach(name => {
             const allChecked = formData.getAll(name);
             if (allChecked.length > 0) {
